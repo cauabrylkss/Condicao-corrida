@@ -7,9 +7,15 @@ class Conta{
         }
         public synchronized void depositar(double valor){
             this.saldo += valor;
+            System.out.println("Deposito:" + valor);
+
         }
         public synchronized void saque(double valor){
-            this.saldo -= valor;
+            if(this.saldo >=  valor){
+                this.saldo -= valor;
+                System.out.println("Saque: " + valor);
+
+        }
         }
         public synchronized double saldo(){
             return this.saldo;
@@ -27,7 +33,7 @@ class DepositoThread extends Thread{
             double valor = random.nextDouble();
             this.conta.depositar(valor);
             try {Thread.sleep(100);} catch (InterruptedException e) {throw new RuntimeException(e);}
-            System.out.println("Deposito:" + valor);
+            System.out.println("Saldo: " + conta.saldo());
         }
         
     }
@@ -41,10 +47,8 @@ class SaqueThread extends Thread{
         Random random = new Random();
         while (true) {
             double valor = random.nextDouble();
-            if(this.conta.saldo() >=  valor){
-                this.conta.saque(valor);
-                System.out.println("Saque: " + valor);
-            }
+            this.conta.saque(valor);
+                System.out.println("Saldo: " + conta.saldo());
             try {
                 Thread.sleep(100);
             } catch (InterruptedException e) {
@@ -63,22 +67,17 @@ public class Main {
 
         SaqueThread saqueThread1 = new SaqueThread(conta);
         saqueThread1.start();
-        System.out.println("Saldo: " + conta.saldo());
 
         DepositoThread depositoThread1 = new DepositoThread(conta);
-        System.out.println("Saldo: " + conta.saldo());
         depositoThread1.start();
 
         SaqueThread saqueThread2 = new SaqueThread(conta);
-        System.out.println("Saldo: " + conta.saldo());
         saqueThread2.start();
 
         DepositoThread depositoThread2 = new DepositoThread(conta);
-        System.out.println("Saldo: " + conta.saldo());
         depositoThread2.start();
 
         SaqueThread saqueThread3 = new SaqueThread(conta);
-        System.out.println("Saldo: " + conta.saldo());
         saqueThread3.start();
 
 
